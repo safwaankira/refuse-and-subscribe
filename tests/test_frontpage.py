@@ -4,7 +4,7 @@ from frontpage import agent, llm
 from frontpage.browser import is_bot_check, kind_of, landing, partner_count
 
 
-@pytest.mark.parametrize("label,kind", [
+@pytest.mark.parametrize("label,kind", [("Consenti tutti", "accept"), ("Gestione del consenso", "other"), 
     ("Rifiuta e abbonati", "refuse_and_pay"), ("Refuser et s'abonner", "refuse_and_pay"), ("Rechazo y me suscribo", "refuse_and_pay"),
     ("SAVE AND SUBSCRIBES", "pay"), ("SAVE", "other"), ("Enregistrer", "other"), ("DENY ALL", "refuse"), ("Continua senza accettare", "refuse"),
     ("ACCETTA E CONTINUA", "accept"), ("Acepto y continúo gratis", "accept"), ("PREFERENZE", "settings"), ("Già abbonato? Accedi", "login")])

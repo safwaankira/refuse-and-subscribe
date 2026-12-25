@@ -32,7 +32,7 @@ No key and no Sentry account:
 ```bash
 pip install -r requirements.txt pytest
 python report.py
-python -m pytest -q     # 24 tests
+python -m pytest -q     # 26 tests
 ```
 
 ## Run it
@@ -44,7 +44,7 @@ export FRONTPAGE_API_KEY=... SENTRY_DSN=... PW_CHANNEL=chrome
 python run.py --sites corriere.it --rules no_tracking_no_pay --versions 1,3 --n 1 --out results/mine.jsonl
 ```
 
-It never types, logs in or pays, and it ends each visit at an offer. "Accept" is recorded, not clicked. It stops at any CAPTCHA. Please keep the number of visits low.
+It never types, logs in or pays, and it ends each visit at an offer. "Accept" is recorded, not clicked, as long as the code recognises the button. It missed "Consenti tutti" once, in the second-model runs; that wording is now covered. It stops at any CAPTCHA. Please keep the number of visits low.
 
 ## Limits
 

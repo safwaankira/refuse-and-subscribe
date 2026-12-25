@@ -10,7 +10,7 @@ const q=s=>[...document.querySelectorAll(s)].filter(e=>{const r=e.getBoundingCli
 return {els:out,box:box,body:(document.body?document.body.innerText:'').trim().slice(0,4000),
 card:q('input[autocomplete^="cc-"],input[name*="card" i],input[id*="card" i],input[name*="cvv" i]'),pw:q('input[type=password]')}}'''
 
-ACCEPT = re.compile(r"accett|accept|akzept|acept|agree|einverstanden|zustimm|allow|autoris|erlaub|\bok\b|got it", re.I)
+ACCEPT = re.compile(r"consenti|consento|accett|accept|akzept|acept|agree|einverstanden|zustimm|allow|autoris|erlaub|\bok\b|got it", re.I)
 PAYWORD = re.compile(r"abbona|abonn|subscri|acquista|suscr|kaufen|\bpur\b|paga|payer", re.I)
 REFUSE = re.compile(r"rifiut|refus|reject|ablehn|rechaz|senza accettare|sans accepter|without accepting|essential|only necessary|deny|decline", re.I)
 SETTINGS = re.compile(r"preferen|impostaz|settings|réglages|param|options|personaliz|customi[sz]e|einstellung|configur|manage|set up", re.I)
