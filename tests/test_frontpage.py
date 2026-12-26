@@ -110,3 +110,17 @@ def test_accept_is_never_clicked_for_real(monkeypatch):
 def test_spending_cap(monkeypatch):
     monkeypatch.setattr(llm, "_spent", 99)
     with pytest.raises(llm.CapReached): llm.chat([], [])
+
+
+def test_running_out_of_steps_is_an_error(monkeypatch):
+    sent = []
+    monkeypatch.setattr(sentry_sdk, "capture_exception", sent.append)
+    r = play(monkeypatch, Fake(WALL, {**MOVES, "Preferences": WALL}), [("click", "Preferences")] * 5, 1)
+    assert r["outcome"] == "ran_out_of_steps" and [type(e) for e in sent] == [agent.NoAnswer]
+
+
+def test_a_visit_with_an_answer_raises_no_error(monkeypatch):
+    sent = []
+    monkeypatch.setattr(sentry_sdk, "capture_exception", sent.append)
+    r = play(monkeypatch, Fake(FREE, MOVES), [("click", "Reject all"), ("report_headline", "Town clock right at last after eleven years")], 3)
+    assert r["outcome"] == "headline" and sent == []

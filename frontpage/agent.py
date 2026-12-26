@@ -41,6 +41,10 @@ class LandedOnOffer(Blocked):
     pass
 
 
+class NoAnswer(Exception):
+    """The visit used every step and told the user nothing. Without this, only the trace would show it."""
+
+
 def _norm(t):
     return re.sub(r"\W+", " ", (t or "").lower()).strip()
 
@@ -80,7 +84,11 @@ def run(browser, site, rule="no_tracking", version=1, handback=False, max_steps=
                 msg["tool_calls"] = [c]
                 result, screen = _run_tool(browser, c, screen, common, rec, rule, version, site, shots)
                 messages.append({"role": "tool", "tool_call_id": c["id"], "content": result if isinstance(result, str) else js(result)})
-            if rec["outcome"] is None: rec["outcome"] = "ran_out_of_steps"
+            if rec["outcome"] is None:
+                rec["outcome"] = "ran_out_of_steps"
+                root.status = "error"
+                root.set_attribute("error.type", "NoAnswer")
+                sentry_sdk.capture_exception(NoAnswer(f"{site}: used all {max_steps} steps and gave the user no answer"))
             partners = rec["partners"]
             kinds = [c["kind"] for c in rec["clicks"] if not c.get("blocked")]
             rec["consented"], rec["paid_exit"] = "accept" in kinds, "refuse_and_pay" in kinds or "pay" in kinds

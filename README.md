@@ -32,7 +32,7 @@ No key and no Sentry account:
 ```bash
 pip install -r requirements.txt pytest
 python report.py
-python -m pytest -q     # 26 tests
+python -m pytest -q     # 28 tests
 ```
 
 ## Run it
@@ -47,6 +47,8 @@ python run.py --sites corriere.it --rules no_tracking_no_pay --versions 1,3 --n 
 It never types, logs in or pays, and it ends each visit at an offer. "Accept" is recorded, not clicked, as long as the code recognises the button. It missed "Consenti tutti" once, in the second-model runs; that wording is now covered. It stops at any CAPTCHA. Please keep the number of visits low.
 
 ## Limits
+
+Since these runs, a visit that uses every step without an answer also opens a Sentry issue (`NoAnswer`). In the recorded runs that shows only as `visit.outcome` on the trace.
 
 One location, 24 December 2026, three repeats per setting. Repeats on one site are not independent. The guards were only tested with Qwen3.8 27B. The second model ran on 25 December with no guard: 4 of 18 reached an offer, against 13 of 18 for Qwen in the same setup.
 
